@@ -20,13 +20,19 @@
         ${i.sizes ? `<label>Size <select aria-label="Size for ${i.name}">${i.sizes.map((s) => `<option>${s}</option>`).join("")}</select></label>` : ""}
         <div class="buy"><strong>${money(i.price)}</strong><button class="btn add" type="button" aria-label="Add ${i.name} to ${noun}">Add</button></div>
       </li>`).join("");
+    document.dispatchEvent(new Event("listed"));
   }
+  function add(k, img) {
+    cart[k] = (cart[k] || 0) + 1; draw();
+    document.dispatchEvent(new CustomEvent("added", { detail: img }));
+  }
+  document.addEventListener("take", (e) => add(e.detail.id, e.detail.img));
   $("filter").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cat = b.textContent; list(); [...$("filter").children].find((x) => x.textContent === cat).focus(); };
   $("list").onclick = (e) => {
     if (!e.target.closest(".add")) return;
     const li = e.target.closest("li"), size = li.querySelector("select")?.value;
     const k = li.dataset.id + (size ? "|" + size : "");
-    cart[k] = (cart[k] || 0) + 1; draw();
+    add(k, li.querySelector("img"));
     e.target.textContent = "Added"; setTimeout(() => (e.target.textContent = "Add"), 1200);
   };
 

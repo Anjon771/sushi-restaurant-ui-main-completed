@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sushi Restaurant</title>
-<meta name="claude:search" content="A sushi restaurant website with a menu you can filter, an order basket, a dish of the week and opening hours, in salmon, nori green and rice white.">
-<meta name="description" content="A sushi restaurant website with a menu you can filter, an order basket, a dish of the week and opening hours, in salmon, nori green and rice white.">
+<meta name="claude:search" content="A clean white and salmon sushi restaurant website with a moving conveyor belt of plates you can tap, scroll animations, a filterable menu and an order basket.">
+<meta name="description" content="A clean white and salmon sushi restaurant website with a moving conveyor belt of plates you can tap, scroll animations, a filterable menu and an order basket.">
 <link rel="icon" href="img/logo.webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,26 +14,36 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#main"><img src="img/logo.webp" alt="" width="38">Sushi</a>
-  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#week">New dish</a><a href="#find">Hours</a></nav>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#belt">The belt</a><a href="#eat">How to eat</a><a href="#find">Hours</a></nav>
   <button id="open" type="button"></button>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-  <h1>Rolled when you order</h1>
-  <img src="img/hero.webp" alt="A slate of sushi rolls with chopsticks, wasabi and soy sauce" width="926" height="663">
-  <div class="say"><p>Maki, onigiri and hand rolls, made at the counter and packed while the rice is still warm.</p><a class="btn" href="#menu">See the menu</a></div>
+<section class="hero" id="hero"><div class="stage">
+  <div class="sun" aria-hidden="true"></div>
+  <h1><span><i>Rolled</i></span> <span><i>when you</i></span> <span><i>order</i></span></h1>
+  <img class="plate" src="img/hero.webp" alt="A slate of sushi rolls with chopsticks, wasabi and soy sauce" width="926" height="663">
+  <img class="bit b1" src="img/leaf.webp" alt="" width="200" height="399"><img class="bit b2" src="img/onion.webp" alt="" width="204" height="450"><img class="bit b3" src="img/leaf.webp" alt="" width="200" height="399">
+  <div class="say"><p>Maki, onigiri and hand rolls, made at the counter while you watch.</p><a class="btn" href="#belt">Catch a plate</a></div>
 </div></section>
-<section class="menu" id="menu"><div class="wrap"><h2>Menu</h2><div id="filter" role="group" aria-label="Filter the menu"></div><ul id="list"></ul></div></section>
-<section class="week" id="week"><div class="wrap two">
-  <img src="img/salmon.webp" alt="Four pieces of salmon nigiri on a wooden board with soy sauce" width="850" height="625" loading="lazy">
-  <div><h2>New: Sushi Samurai</h2><p>Salmon over warm rice with a thin layer of cream cheese. Four pieces on a board, with our own soy on the side.</p><a class="btn" href="#menu">Find it in the menu</a></div>
-</div></section>
-<section class="how"><div class="wrap two">
-  <div><h2>How to eat it</h2><p>Dip the fish side, not the rice, or it falls apart in the soy.</p><p>Eat each piece in one bite if you can.</p><p>Ginger goes between pieces, to clear your mouth for the next one.</p></div>
-  <img src="img/rolls.webp" alt="Two large maki rolls with spring onion" width="850" height="753" loading="lazy">
-</div></section>
+
+<section class="belt" id="belt">
+  <div class="wrap head"><h2 class="rise">Catch a plate</h2><p class="rise">The belt keeps moving. Tap a plate to add it to your basket.</p><button id="stop" type="button">Stop the belt</button></div>
+  <div class="track" id="track"><ul id="run"></ul></div>
+</section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Menu</h2><div id="filter" role="group" aria-label="Filter the menu"></div><ul id="list"></ul></div></section>
+
+<section class="eat" id="eat"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><img src="img/salmon.webp" alt="" width="850" height="625"><img src="img/temaki.webp" alt="" width="560" height="465"><img src="img/rolls.webp" alt="" width="850" height="753"></div>
+  <div><h2>How to eat it</h2><ol id="steps">
+    <li><h3>Dip the fish, not the rice</h3><p>Rice soaks up soy and falls apart. Turn the piece over first.</p></li>
+    <li><h3>Eat hand rolls straight away</h3><p>The nori is crisp for about a minute. After that it goes soft.</p></li>
+    <li><h3>One piece, one bite</h3><p>Then a slice of ginger, to clear your mouth for the next one.</p></li>
+  </ol></div>
+</div></div></section>
 </main>
-<footer><div class="wrap foot">
+<footer>
+<p class="word" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">u</span><span style="--i:2">s</span><span style="--i:3">h</span><span style="--i:4">i</span></p><div class="wrap foot">
 <div id="find"><h2>Open 9am to 11pm</h2><p>Every day. Last orders at 10:30pm.</p></div>
   <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
 </div></footer>
@@ -42,5 +53,6 @@
   <p id="done" role="status"></p></dialog>
 <script src="data.js"></script>
 <script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
